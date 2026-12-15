@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Dashboard - Jawahar Navodaya Vidyalaya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portals.css">
+</head>
+<body class="portal-body">
+  <header class="portal-topbar">
+    <a href="../index.html" class="portal-brand">
+      <img src="../assets/images/hero/college-logo.svg" alt="JNV Logo">
+      <div>
+        <span class="portal-brand-title">JNV Staff Portal</span>
+        <span class="portal-brand-sub">Faculty Academics &amp; Attendance Console</span>
+      </div>
+    </a>
+    <div class="portal-user-bar">
+      <div class="portal-user-pill">
+        <i class="fas fa-chalkboard-user"></i>
+        <span id="staffHeaderName">Loading...</span>
+      </div>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">Website</a>
+      <button type="button" id="logoutBtn" class="btn btn-primary btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="portal-shell">
+    <aside class="portal-sidebar" aria-label="Staff Navigation">
+      <button type="button" class="portal-nav-btn active" data-panel="panelOverview"><i class="fas fa-gauge"></i> Overview</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelMarks"><i class="fas fa-award"></i> Exam Marks</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelAttendance"><i class="fas fa-calendar-check"></i> Attendance</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelNotices"><i class="fas fa-bullhorn"></i> Notices</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelResources"><i class="fas fa-book"></i> Study Materials</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelStudents"><i class="fas fa-users"></i> Student Roster</button>
+    </aside>
+
+    <section class="portal-content">
+      <div class="form-feedback" id="staffFeedback" role="alert"></div>
+
+      <!-- OVERVIEW -->
+      <div id="panelOverview" class="portal-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Department</div>
+            <div class="kpi-value" id="kpiDept" style="font-size:1.35rem;">—</div>
+            <div class="kpi-sub" id="kpiDesignation">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Students</div>
+            <div class="kpi-value" id="kpiActiveStudents">0</div>
+            <div class="kpi-sub">Enrolled in portal</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Exam Records</div>
+            <div class="kpi-value" id="kpiResultsCount">0</div>
+            <div class="kpi-sub">Subject marks published</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Attendance Logs</div>
+            <div class="kpi-value" id="kpiAttendanceCount">0</div>
+            <div class="kpi-sub">Monthly records saved</div>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h3>Quick Faculty Actions</h3>
+          </div>
+          <div class="portal-inline-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-jump="panelMarks"><i class="fas fa-plus"></i> Enter Exam Marks</button>
+            <button type="button" class="btn btn-outline-dark btn-sm" data-jump="panelAttendance"><i class="fas fa-calendar-check"></i> Mark Attendance</button>
+            <button type="button" class="btn btn-outline-dark btn-sm" data-jump="panelNotices"><i class="fas fa-bullhorn"></i> Post Notice</button>
+            <button type="button" class="btn btn-outline-dark btn-sm" data-jump="panelStudents"><i class="fas fa-users"></i> View Students</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM MARKS -->
+      <div id="panelMarks" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Publish Exam Marks</h2>
+          </div>
+          <div class="form-feedback" id="resultFeedback" role="alert"></div>
+          <form id="addResultForm">
+            <div class="jnv-form-grid">
+              <div class="jnv-field full">
+                <label for="resStudent">Student *</label>
+                <select id="resStudent" name="studentId" required></select>
+              </div>
+              <div class="jnv-field">
+                <label for="resYear">Academic Year *</label>
+                <input id="resYear" name="academicYear" type="text" required value="2026-27">
+              </div>
+              <div class="jnv-field">
+                <label for="resExam">Exam Name *</label>
+                <input id="resExam" name="examName" type="text" required placeholder="Mid-Term / Pre-Board">
+              </div>
+              <div class="jnv-field">
+                <label for="resSubject">Subject *</label>
+                <input id="resSubject" name="subject" type="text" required placeholder="Mathematics">
+              </div>
+              <div class="jnv-field">
+                <label for="resGrade">Grade *</label>
+                <input id="resGrade" name="grade" type="text" required placeholder="A1">
+              </div>
+              <div class="jnv-field">
+                <label for="resMarks">Marks Obtained *</label>
+                <input id="resMarks" name="marksObtained" type="number" step="0.5" min="0" required>
+              </div>
+              <div class="jnv-field">
+                <label for="resMax">Max Marks *</label>
+                <input id="resMax" name="maxMarks" type="number" step="0.5" min="1" value="100" required>
+              </div>
+              <div class="jnv-field full">
+                <label for="resRemarks">Remarks</label>
+                <input id="resRemarks" name="remarks" type="text" placeholder="Optional teacher remarks">
+              </div>
+              <div class="jnv-field full">
+                <label for="resPdfFileInput">Attach Marks Sheet PDF / Image (Optional, Max 8 MB)</label>
+                <div class="upload-row">
+                  <input id="resPdfFileInput" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                  <span id="resPdfStatus" class="upload-status"></span>
+                </div>
+                <input id="resPdfUrl" name="reportPdfUrl" type="hidden">
+              </div>
+              <div class="jnv-field full">
+                <button type="submit" class="btn btn-primary">Save Exam Result</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h3>Recent Exam Marks</h3>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Exam</th>
+                  <th>Subject</th>
+                  <th>Marks</th>
+                  <th>Grade</th>
+                  <th>PDF</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="staffResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE -->
+      <div id="panelAttendance" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Record Monthly Attendance</h2>
+          </div>
+          <div class="form-feedback" id="attendanceFeedback" role="alert"></div>
+          <form id="addAttendanceForm">
+            <div class="jnv-form-grid">
+              <div class="jnv-field full">
+                <label for="attStudent">Student *</label>
+                <select id="attStudent" name="studentId" required></select>
+              </div>
+              <div class="jnv-field full">
+                <label for="attMonth">Month *</label>
+                <input id="attMonth" name="monthLabel" type="text" required placeholder="e.g. November 2026">
+              </div>
+              <div class="jnv-field">
+                <label for="attPresent">Present Days *</label>
+                <input id="attPresent" name="presentDays" type="number" min="0" max="31" required>
+              </div>
+              <div class="jnv-field">
+                <label for="attTotal">Total Working Days *</label>
+                <input id="attTotal" name="totalDays" type="number" min="1" max="31" value="24" required>
+              </div>
+              <div class="jnv-field full">
+                <button type="submit" class="btn btn-primary">Save Attendance</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h3>Recent Attendance Records</h3>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Month</th>
+                  <th>Present / Total</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody id="staffAttendanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTICES -->
+      <div id="panelNotices" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Post Academic / Student Notice</h2>
+          </div>
+          <div class="form-feedback" id="noticeFeedback" role="alert"></div>
+          <form id="createNoticeForm">
+            <div class="jnv-form-grid">
+              <div class="jnv-field full">
+                <label for="noticeTitle">Title *</label>
+                <input id="noticeTitle" name="title" type="text" required placeholder="e.g. Class X Practical Schedule">
+              </div>
+              <div class="jnv-field">
+                <label for="noticeCategory">Category *</label>
+                <select id="noticeCategory" name="category">
+                  <option value="Academic">Academic</option>
+                  <option value="Exam">Exam</option>
+                  <option value="Events">Events</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+              <div class="jnv-field">
+                <label for="noticeAudience">Audience *</label>
+                <select id="noticeAudience" name="audience">
+                  <option value="students">Students Portal Only</option>
+                  <option value="all">Both Public &amp; Students</option>
+                </select>
+              </div>
+              <div class="jnv-field full">
+                <label for="noticeFileInput">Upload Circular / Event PDF or Image (Optional, Max 8 MB)</label>
+                <div class="upload-row">
+                  <input id="noticeFileInput" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                  <span id="noticeUploadStatus" class="upload-status"></span>
+                </div>
+                <input id="noticeAttachment" name="attachmentUrl" type="hidden">
+              </div>
+              <div class="jnv-field full">
+                <label for="noticeContent">Content *</label>
+                <textarea id="noticeContent" name="content" rows="3" required placeholder="Notice details..."></textarea>
+              </div>
+              <div class="jnv-field full">
+                <button type="submit" class="btn btn-primary">Publish Notice</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h3>Published Notices</h3>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Audience</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="staffNoticesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDY MATERIALS & TIMETABLES -->
+      <div id="panelResources" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Upload Syllabus, Timetable or Study Material</h2>
+          </div>
+          <div class="form-feedback" id="resourceFormFeedback" role="alert"></div>
+          <form id="createResourceForm">
+            <div class="jnv-form-grid">
+              <div class="jnv-field full">
+                <label for="resTitle">Title *</label>
+                <input id="resTitle" name="title" type="text" required placeholder="e.g. Class X Maths Notes">
+              </div>
+              <div class="jnv-field">
+                <label for="resClass">Target Class *</label>
+                <select id="resClass" name="classGrade">
+                  <option value="All Classes">All Classes</option>
+                  <option value="Class VI">Class VI</option>
+                  <option value="Class VII">Class VII</option>
+                  <option value="Class VIII">Class VIII</option>
+                  <option value="Class IX">Class IX</option>
+                  <option value="Class X">Class X</option>
+                  <option value="Class XI">Class XI</option>
+                  <option value="Class XII">Class XII</option>
+                </select>
+              </div>
+              <div class="jnv-field">
+                <label for="resType">Resource Type *</label>
+                <select id="resType" name="resourceType">
+                  <option value="Study Material">Study Material</option>
+                  <option value="Syllabus">Syllabus</option>
+                  <option value="Timetable">Timetable</option>
+                  <option value="Academic Calendar">Academic Calendar</option>
+                </select>
+              </div>
+              <div class="jnv-field">
+                <label for="resSubj">Subject (Optional)</label>
+                <input id="resSubj" name="subject" type="text" placeholder="e.g. Mathematics">
+              </div>
+              <div class="jnv-field">
+                <label for="resourceFileInput">Upload PDF / Image (Max 8 MB)</label>
+                <div class="upload-row">
+                  <input id="resourceFileInput" type="file" accept=".pdf,image/jpeg,image/png,image/webp">
+                  <span id="resourceUploadStatus" class="upload-status"></span>
+                </div>
+              </div>
+              <div class="jnv-field full">
+                <label for="resourceFileUrl">File URL (Auto-filled on upload) *</label>
+                <input id="resourceFileUrl" name="fileUrl" type="url" required placeholder="https://...">
+              </div>
+              <div class="jnv-field full">
+                <button type="submit" class="btn btn-primary">Publish Resource</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h3>Published Resources</h3>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Class</th>
+                  <th>Type</th>
+                  <th>File</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="staffResourcesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT ROSTER -->
+      <div id="panelStudents" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Active Student Roster</h2>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Roll No</th>
+                  <th>Name</th>
+                  <th>Class &amp; Section</th>
+                  <th>House</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody id="staffStudentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/resources-manager.js"></script>
+  <script src="../js/staff-portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admissions - Jawahar Navodaya Vidyalaya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portals.css">
+</head>
+<body>
+  <div id="loader"><div class="loader-ring"></div></div>
+
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="../index.html" class="nav-brand">
+          <img src="../assets/images/hero/college-logo.svg" alt="JNV Logo" class="logo">
+          <div class="brand-text">
+            <span class="brand-name" data-site-field="schoolName">Jawahar Navodaya Vidyalaya</span>
+            <span class="brand-sub" data-site-field="schoolSub">Under Ministry of Education, Govt. of India</span>
+          </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="academics.html" class="nav-link">Academics</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="admissions.html" class="nav-link active">Admissions</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="student-login.html" class="btn nav-portal-btn">Student Portal</a>
+          <a href="#apply-online" class="btn btn-primary">Apply Now</a>
+          <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding:120px 0 60px;background:linear-gradient(135deg,var(--primary),var(--primary-700));text-align:center;">
+    <div class="container">
+      <span class="section-tag" style="background:rgba(255,255,255,0.1);color:var(--primary-200);border:none;">Admissions</span>
+      <h1 style="font-size:2.8rem;font-weight:800;color:var(--white);font-family:'Outfit',sans-serif;margin-bottom:14px;letter-spacing:-1px;">JNVST <span style="color:var(--primary-200);">Admission</span></h1>
+      <p style="color:rgba(255,255,255,0.5);font-size:1.05rem;max-width:600px;margin:0 auto;">Your gateway to quality residential education through JNVST</p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container">
+      <div style="max-width:800px;margin:0 auto;">
+        <div class="section-head">
+          <span class="section-tag">Process</span>
+          <h2>How to <span style="color:var(--primary-500);">Apply</span></h2>
+          <p>Admission to Class VI is through the Jawahar Navodaya Vidyalaya Selection Test (JNVST). Follow these steps:</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-marker"><span>01</span></div>
+            <div class="tl-content">
+              <h3>Online Registration</h3>
+              <p>Visit the official NVS website and register during the application window (November-December). Provide basic details and select your district.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-marker"><span>02</span></div>
+            <div class="tl-content">
+              <h3>JNVST Examination</h3>
+              <p>Appear for the two-hour test consisting of Mental Ability Test (MAT), Arithmetic Test (AT), and Language Test (LT). Held annually in February.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-marker"><span>03</span></div>
+            <div class="tl-content">
+              <h3>Result & Selection</h3>
+              <p>Results are published on nvs.edu.in. Selection is based on merit with reservations for SC/ST/OBC and rural candidates as per government norms.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-marker"><span>04</span></div>
+            <div class="tl-content">
+              <h3>Document Verification</h3>
+              <p>Visit the allotted JNV with original documents: birth certificate, domicile, caste certificate, passport photos, and previous school records.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-marker"><span>05</span></div>
+            <div class="tl-content">
+              <h3>Join the Vidyalaya</h3>
+              <p>Report to the school in April. All expenses including tuition, boarding, lodging, and textbooks are completely free under the NVS scheme.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream" id="apply-online">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Online Portal</span>
+        <h2>Apply &amp; Track <span style="color:var(--primary-500);">Application</span></h2>
+        <p>Submit an admission application directly to the Vidyalaya office or check your application status using your Reference ID.</p>
+      </div>
+      <div class="admissions-split">
+        <div class="jnv-card">
+          <h3 style="font-family:'Outfit',sans-serif;color:var(--primary);margin-bottom:16px;">Admission Application Form</h3>
+          <div class="form-feedback" id="admissionFeedback" role="alert"></div>
+          <form id="admissionForm">
+            <div class="jnv-form-grid">
+              <div class="jnv-field">
+                <label for="admStudentName">Student Full Name *</label>
+                <input id="admStudentName" name="studentName" type="text" required placeholder="e.g. Aarav Sharma">
+              </div>
+              <div class="jnv-field">
+                <label for="admGuardianName">Parent / Guardian Name *</label>
+                <input id="admGuardianName" name="guardianName" type="text" required placeholder="e.g. Rajesh Sharma">
+              </div>
+              <div class="jnv-field">
+                <label for="admDob">Date of Birth *</label>
+                <input id="admDob" name="dob" type="date" required>
+              </div>
+              <div class="jnv-field">
+                <label for="admGender">Gender *</label>
+                <select id="admGender" name="gender" required>
+                  <option value="">Select</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="jnv-field">
+                <label for="admCategory">Category *</label>
+                <select id="admCategory" name="category" required>
+                  <option value="">Select</option>
+                  <option value="General">General</option>
+                  <option value="OBC">OBC</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                </select>
+              </div>
+              <div class="jnv-field">
+                <label for="admAreaType">Area Type *</label>
+                <select id="admAreaType" name="areaType" required>
+                  <option value="">Select</option>
+                  <option value="Rural">Rural</option>
+                  <option value="Urban">Urban</option>
+                </select>
+              </div>
+              <div class="jnv-field">
+                <label for="admClass">Applying For Class *</label>
+                <select id="admClass" name="applyingClass" required>
+                  <option value="">Select</option>
+                  <option value="Class VI">Class VI (JNVST)</option>
+                  <option value="Class IX">Class IX (Lateral Entry)</option>
+                  <option value="Class XI">Class XI (Lateral Entry)</option>
+                </select>
+              </div>
+              <div class="jnv-field">
+                <label for="admPrevSchool">Previous School *</label>
+                <input id="admPrevSchool" name="previousSchool" type="text" required placeholder="School name">
+              </div>
+              <div class="jnv-field">
+                <label for="admDistrict">District *</label>
+                <input id="admDistrict" name="district" type="text" required placeholder="District">
+              </div>
+              <div class="jnv-field">
+                <label for="admState">State *</label>
+                <input id="admState" name="state" type="text" required placeholder="State">
+              </div>
+              <div class="jnv-field">
+                <label for="admPhone">Contact Phone *</label>
+                <input id="admPhone" name="phone" type="tel" required placeholder="+91 9876543210">
+              </div>
+              <div class="jnv-field">
+                <label for="admEmail">Email Address *</label>
+                <input id="admEmail" name="email" type="email" required placeholder="applicant@example.com">
+              </div>
+              <div class="jnv-field full">
+                <button type="submit" class="btn btn-primary btn-block">Submit Application <i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="jnv-card" id="track-status">
+          <h3 style="font-family:'Outfit',sans-serif;color:var(--primary);margin-bottom:8px;">Track Application Status</h3>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:16px;">Enter your generated Reference ID and Date of Birth to view live verification updates.</p>
+          <div class="form-feedback" id="trackFeedback" role="alert"></div>
+          <form id="statusTrackForm">
+            <div class="jnv-form-grid">
+              <div class="jnv-field full">
+                <label for="trackRef">Reference ID *</label>
+                <input id="trackRef" name="referenceId" type="text" required placeholder="e.g. JNV-2026-482193">
+              </div>
+              <div class="jnv-field full">
+                <label for="trackDob">Date of Birth *</label>
+                <input id="trackDob" name="dob" type="date" required>
+              </div>
+              <div class="jnv-field full">
+                <button type="submit" class="btn btn-outline-dark btn-block">Check Status <i class="fas fa-search"></i></button>
+              </div>
+            </div>
+          </form>
+          <div class="status-result-box" id="statusResultBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="../assets/images/hero/college-logo.svg" alt="JNV" class="footer-logo">
+            <div><h4 data-site-field="schoolName">Jawahar Navodaya Vidyalaya</h4><p data-site-field="schoolSub">Under Navodaya Vidyalaya Samiti · Ministry of Education</p></div>
+          </div>
+          <p class="footer-desc" data-site-field="footerDesc">Providing quality residential education since 1986.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals &amp; Links</h4>
+          <ul>
+            <li><a href="student-login.html">Student Portal</a></li>
+            <li><a href="staff-login.html">Staff Portal</a></li>
+            <li><a href="admin-login.html">Admin Portal</a></li>
+            <li><a href="https://navodaya.gov.in" target="_blank" rel="noopener">NVS Official Website</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" data-social-field="facebookUrl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" data-social-field="twitterUrl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" data-social-field="instagramUrl" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" data-social-field="youtubeUrl" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span data-site-field="schoolName">JNV</span>. All Rights Reserved.</p>
+        <p data-site-field="footerCredit">Maintained by NVS IT Cell</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/admissions.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Jawahar Navodaya Vidyalaya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portals.css">
+</head>
+<body class="portal-body">
+  <header class="portal-topbar">
+    <a href="../index.html" class="portal-brand">
+      <img src="../assets/images/hero/college-logo.svg" alt="JNV Logo">
+      <div>
+        <span class="portal-brand-title">JNV Student Portal</span>
+        <span class="portal-brand-sub">Academic &amp; Campus Dashboard</span>
+      </div>
+    </a>
+    <div class="portal-user-bar">
+      <div class="portal-user-pill">
+        <i class="fas fa-user-graduate"></i>
+        <span id="studentHeaderName">Loading...</span>
+      </div>
+      <a href="../index.html" class="btn btn-outline-dark btn-sm">Website</a>
+      <button type="button" id="logoutBtn" class="btn btn-primary btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="portal-shell">
+    <aside class="portal-sidebar" aria-label="Student Navigation">
+      <button type="button" class="portal-nav-btn active" data-panel="panelOverview"><i class="fas fa-gauge"></i> Overview</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelResults"><i class="fas fa-award"></i> Exam Results</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelAttendance"><i class="fas fa-calendar-check"></i> Attendance</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelNotices"><i class="fas fa-bullhorn"></i> Student Notices</button>
+      <button type="button" class="portal-nav-btn" data-panel="panelProfile"><i class="fas fa-id-card"></i> My Profile</button>
+    </aside>
+
+    <section class="portal-content">
+      <div class="form-feedback" id="portalFeedback" role="alert"></div>
+
+      <!-- OVERVIEW -->
+      <div id="panelOverview" class="portal-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Class &amp; Section</div>
+            <div class="kpi-value" id="kpiClass">—</div>
+            <div class="kpi-sub" id="kpiRoll">Roll No: —</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">House</div>
+            <div class="kpi-value" id="kpiHouse">—</div>
+            <div class="kpi-sub">Residential House</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Attendance</div>
+            <div class="kpi-value" id="kpiAttendance">0%</div>
+            <div class="kpi-sub" id="kpiAttendanceDays">0 / 0 days</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Overall Score</div>
+            <div class="kpi-value" id="kpiAverage">0%</div>
+            <div class="kpi-sub" id="kpiExamsCount">0 exams recorded</div>
+          </div>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h3>Latest Student Notices</h3>
+          </div>
+          <div id="overviewNotices" class="notices-list" style="max-width:none;"></div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="panelResults" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Academic Results</h2>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Academic Year</th>
+                  <th>Exam</th>
+                  <th>Subject</th>
+                  <th>Marks</th>
+                  <th>Percentage</th>
+                  <th>Grade</th>
+                  <th>Remarks</th>
+                  <th>Marks PDF</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE -->
+      <div id="panelAttendance" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Monthly Attendance</h2>
+          </div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Present Days</th>
+                  <th>Total Working Days</th>
+                  <th>Attendance %</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTICES -->
+      <div id="panelNotices" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Student Circulars &amp; Announcements</h2>
+          </div>
+          <div id="studentNoticesList" class="notices-list" style="max-width:none;"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="panelProfile" class="portal-panel">
+        <div class="portal-card">
+          <div class="portal-card-head">
+            <h2>Student Profile</h2>
+          </div>
+          <div class="form-feedback" id="profileFeedback" role="alert"></div>
+          <form id="profileForm">
+            <div class="jnv-form-grid">
+              <div class="jnv-field">
+                <label for="profName">Full Name</label>
+                <input id="profName" name="fullName" type="text" required>
+              </div>
+              <div class="jnv-field">
+                <label for="profPhone">Phone Number</label>
+                <input id="profPhone" name="phone" type="tel" placeholder="+91 9876543210">
+              </div>
+              <div class="jnv-field">
+                <label for="profEmail">Email</label>
+                <input id="profEmail" type="email" disabled>
+              </div>
+              <div class="jnv-field">
+                <label for="profRoll">Roll Number</label>
+                <input id="profRoll" type="text" disabled>
+              </div>
+              <div class="jnv-field">
+                <label for="profClass">Class &amp; Section</label>
+                <input id="profClass" type="text" disabled>
+              </div>
+              <div class="jnv-field">
+                <label for="profHouse">House</label>
+                <input id="profHouse" type="text" disabled>
+              </div>
+              <div class="jnv-field full">
+                <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/student-portal.js"></script>
+</body>
+</html>

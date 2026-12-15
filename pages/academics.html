@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academics - Jawahar Navodaya Vidyalaya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portals.css">
+</head>
+<body>
+  <div id="loader"><div class="loader-ring"></div></div>
+
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="../index.html" class="nav-brand">
+          <img src="../assets/images/hero/college-logo.svg" alt="JNV Logo" class="logo">
+          <div class="brand-text">
+            <span class="brand-name" data-site-field="schoolName">Jawahar Navodaya Vidyalaya</span>
+            <span class="brand-sub" data-site-field="schoolSub">Under Ministry of Education, Govt. of India</span>
+          </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="academics.html" class="nav-link active">Academics</a></li>
+          <li><a href="results.html" class="nav-link">Results</a></li>
+          <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="student-login.html" class="btn nav-portal-btn">Student Portal</a>
+          <a href="admissions.html" class="btn btn-primary">Apply Now</a>
+          <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding:120px 0 60px;background:linear-gradient(135deg,var(--primary),var(--primary-700));text-align:center;">
+    <div class="container">
+      <span class="section-tag" style="background:rgba(255,255,255,0.1);color:var(--primary-200);border:none;">Academics</span>
+      <h1 style="font-size:2.8rem;font-weight:800;color:var(--white);font-family:'Outfit',sans-serif;margin-bottom:14px;letter-spacing:-1px;">Academic <span style="color:var(--primary-200);">Programs</span></h1>
+      <p style="color:rgba(255,255,255,0.5);font-size:1.05rem;max-width:600px;margin:0 auto;">CBSE-affiliated curriculum focused on excellence and holistic development</p>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div class="acad-grid">
+        <div class="acad-card reveal r-1">
+          <div class="acad-icon"><i class="fas fa-leaf"></i></div>
+          <h3>Secondary (VI - X)</h3>
+          <p>Building a strong academic foundation across all disciplines.</p>
+          <ul class="acad-list">
+            <li>Science & Mathematics</li>
+            <li>Social Sciences</li>
+            <li>Languages (Hindi, English, Sanskrit)</li>
+            <li>Computer Education</li>
+            <li>Art Education</li>
+            <li>Physical & Health Education</li>
+          </ul>
+        </div>
+        <div class="acad-card reveal r-2">
+          <div class="acad-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Senior Secondary (XI - XII)</h3>
+          <p>Specialized streams for focused career preparation.</p>
+          <ul class="acad-list">
+            <li>Science (PCM / PCB)</li>
+            <li>Commerce</li>
+            <li>Humanities</li>
+            <li>Computer Science / IP</li>
+            <li>Physical Education</li>
+            <li>Vocational Courses</li>
+          </ul>
+        </div>
+        <div class="acad-card reveal r-3">
+          <div class="acad-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Co-Scholastic Areas</h3>
+          <p>Building character, leadership, and life skills beyond books.</p>
+          <ul class="acad-list">
+            <li>NCC, Scouts & Guides</li>
+            <li>Sports & Athletics</li>
+            <li>Music, Dance & Drama</li>
+            <li>Debate, Quiz & Creative Writing</li>
+            <li>Yoga & Meditation</li>
+            <li>SUPW & Community Service</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white" id="downloads">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Academic Downloads</span>
+        <h2>Syllabus, Timetables &amp; Study Materials</h2>
+        <p>Filter and download class-wise academic calendars, exam timetables, and study resources.</p>
+      </div>
+      <div class="jnv-form-grid" style="max-width:700px;margin:0 auto 24px;">
+        <div class="jnv-field">
+          <label for="resClassFilter">Filter by Class</label>
+          <select id="resClassFilter">
+            <option value="">All Classes</option>
+            <option value="All Classes">General / All Classes</option>
+            <option value="Class VI">Class VI</option>
+            <option value="Class VII">Class VII</option>
+            <option value="Class VIII">Class VIII</option>
+            <option value="Class IX">Class IX</option>
+            <option value="Class X">Class X</option>
+            <option value="Class XI">Class XI</option>
+            <option value="Class XII">Class XII</option>
+          </select>
+        </div>
+        <div class="jnv-field">
+          <label for="resTypeFilter">Resource Type</label>
+          <select id="resTypeFilter">
+            <option value="">All Types</option>
+            <option value="Timetable">Timetable</option>
+            <option value="Syllabus">Syllabus</option>
+            <option value="Study Material">Study Material</option>
+            <option value="Academic Calendar">Academic Calendar</option>
+          </select>
+        </div>
+      </div>
+      <div id="resourcesList" class="notices-list">
+        <div class="notice-empty">Loading academic downloads...</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="../assets/images/hero/college-logo.svg" alt="JNV" class="footer-logo">
+            <div><h4 data-site-field="schoolName">Jawahar Navodaya Vidyalaya</h4><p data-site-field="schoolSub">Under Navodaya Vidyalaya Samiti · Ministry of Education</p></div>
+          </div>
+          <p class="footer-desc" data-site-field="footerDesc">Providing quality residential education since 1986.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals &amp; Links</h4>
+          <ul>
+            <li><a href="student-login.html">Student Portal</a></li>
+            <li><a href="staff-login.html">Staff Portal</a></li>
+            <li><a href="admin-login.html">Admin Portal</a></li>
+            <li><a href="https://navodaya.gov.in" target="_blank" rel="noopener">NVS Official Website</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" data-social-field="facebookUrl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" data-social-field="twitterUrl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" data-social-field="instagramUrl" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" data-social-field="youtubeUrl" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span data-site-field="schoolName">JNV</span>. All Rights Reserved.</p>
+        <p data-site-field="footerCredit">Maintained by NVS IT Cell</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/academics.js"></script>
+</body>
+</html>

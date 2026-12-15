@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal Login - Jawahar Navodaya Vidyalaya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portals.css">
+</head>
+<body class="auth-page" data-portal-role="student">
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="../index.html" class="nav-brand">
+          <img src="../assets/images/hero/college-logo.svg" alt="JNV Logo" class="logo">
+          <div class="brand-text">
+            <span class="brand-name">Jawahar Navodaya Vidyalaya</span>
+            <span class="brand-sub">Student Portal</span>
+          </div>
+        </a>
+        <div class="nav-actions">
+          <a href="../index.html" class="btn nav-portal-btn">Back to Website</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon"><i class="fas fa-user-graduate"></i></div>
+        <h1>Student Sign In</h1>
+        <p>Log in with the credentials issued by your Vidyalaya administrator to view results, attendance, and circulars.</p>
+      </div>
+
+      <div class="form-feedback" id="loginFeedback" role="alert"></div>
+      <form id="loginForm">
+        <div class="jnv-form-grid">
+          <div class="jnv-field full">
+            <label for="stuLoginEmail">Student Email</label>
+            <input id="stuLoginEmail" name="email" type="email" required placeholder="student@jnv.edu.in" autocomplete="email">
+          </div>
+          <div class="jnv-field full">
+            <label for="stuLoginPass">Password</label>
+            <div class="password-wrap">
+              <input id="stuLoginPass" name="password" type="password" required minlength="6" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="password-toggle" data-target="stuLoginPass" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="jnv-field full">
+            <button type="submit" class="btn btn-primary btn-block">Sign In to Student Portal <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </form>
+
+      <div class="auth-footer-links">
+        <a href="../index.html"><i class="fas fa-home"></i> Public Website</a>
+        <a href="staff-login.html"><i class="fas fa-chalkboard-user"></i> Staff Portal</a>
+        <a href="admin-login.html"><i class="fas fa-shield-halved"></i> Admin Portal</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-pages.js"></script>
+</body>
+</html>

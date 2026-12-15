@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examination Cell &amp; Results - Jawahar Navodaya Vidyalaya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portals.css">
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="../index.html" class="nav-brand">
+          <img src="../assets/images/hero/college-logo.svg" alt="JNV Logo" class="logo">
+          <div class="brand-text">
+            <span class="brand-name" data-site-field="schoolName">Jawahar Navodaya Vidyalaya</span>
+            <span class="brand-sub" data-site-field="schoolSub">Examination Cell · Peddapuram</span>
+          </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="academics.html" class="nav-link">Academics</a></li>
+          <li><a href="results.html" class="nav-link active">Results</a></li>
+          <li><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="student-login.html" class="btn nav-portal-btn">Student Portal</a>
+          <a href="admissions.html" class="btn btn-primary">Apply Now</a>
+          <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section style="padding:120px 0 60px;background:linear-gradient(135deg,var(--primary),var(--primary-700));text-align:center;">
+    <div class="container">
+      <span class="section-tag" style="background:rgba(255,255,255,0.1);color:var(--primary-200);border:none;">Examination Cell</span>
+      <h1 style="font-size:2.8rem;font-weight:800;color:var(--white);font-family:'Outfit',sans-serif;margin-bottom:14px;letter-spacing:-1px;">Exam <span style="color:var(--primary-200);">Results &amp; Schedules</span></h1>
+      <p style="color:rgba(255,255,255,0.65);font-size:1.05rem;max-width:620px;margin:0 auto;">Check student examination results by Roll Number and download official exam timetables.</p>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div class="jnv-card" style="max-width:860px;margin:0 auto;">
+        <h2 style="font-family:'Outfit',sans-serif;color:var(--primary);margin-bottom:8px;">Check Examination Result</h2>
+        <p style="font-size:0.88rem;color:var(--text-light);margin-bottom:18px;">Enter the student Roll Number issued by the Vidyalaya (and optionally filter by Exam Name).</p>
+        <div class="form-feedback" id="resultLookupFeedback" role="alert"></div>
+        <form id="resultLookupForm">
+          <div class="jnv-form-grid">
+            <div class="jnv-field">
+              <label for="lookupRoll">Student Roll Number *</label>
+              <input id="lookupRoll" name="rollNumber" type="text" required placeholder="e.g. JNV-10-001">
+            </div>
+            <div class="jnv-field">
+              <label for="lookupExam">Exam Name (Optional)</label>
+              <input id="lookupExam" name="examName" type="text" placeholder="e.g. Mid-Term, Pre-Board">
+            </div>
+            <div class="jnv-field full">
+              <button type="submit" class="btn btn-primary">View Result <i class="fas fa-search"></i></button>
+            </div>
+          </div>
+        </form>
+
+        <div id="resultOutput" style="display:none;margin-top:24px;border-top:1px solid var(--cream-200);padding-top:20px;">
+          <div id="resultStudentSummary" style="margin-bottom:16px;"></div>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Exam</th>
+                  <th>Subject</th>
+                  <th>Marks</th>
+                  <th>Grade</th>
+                  <th>Remarks</th>
+                  <th>Marks PDF</th>
+                </tr>
+              </thead>
+              <tbody id="publicResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Schedules</span>
+        <h2>Exam Circulars &amp; Timetables</h2>
+        <p>Latest examination notifications and downloadable schedules.</p>
+      </div>
+      <div id="examNoticesList" class="notices-list" style="margin-bottom:28px;"></div>
+      <div id="examTimetablesList" class="notices-list"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="../assets/images/hero/college-logo.svg" alt="JNV" class="footer-logo">
+            <div><h4 data-site-field="schoolName">Jawahar Navodaya Vidyalaya</h4><p data-site-field="schoolSub">Under Navodaya Vidyalaya Samiti · Ministry of Education</p></div>
+          </div>
+          <p class="footer-desc" data-site-field="footerDesc">Providing quality residential education since 1986.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Faculty</a></li>
+            <li><a href="academics.html">Academics &amp; Downloads</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals &amp; Links</h4>
+          <ul>
+            <li><a href="student-login.html">Student Portal</a></li>
+            <li><a href="staff-login.html">Staff Portal</a></li>
+            <li><a href="admin-login.html">Admin Portal</a></li>
+            <li><a href="https://navodaya.gov.in" target="_blank" rel="noopener">NVS Official Website</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" data-social-field="facebookUrl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" data-social-field="twitterUrl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" data-social-field="instagramUrl" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" data-social-field="youtubeUrl" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span data-site-field="schoolName">JNV</span>. All Rights Reserved.</p>
+        <p data-site-field="footerCredit">Maintained by NVS IT Cell</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>

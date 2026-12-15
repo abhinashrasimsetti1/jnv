@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal Login - Jawahar Navodaya Vidyalaya</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/portals.css">
+</head>
+<body class="auth-page" data-portal-role="admin">
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="../index.html" class="nav-brand">
+          <img src="../assets/images/hero/college-logo.svg" alt="JNV Logo" class="logo">
+          <div class="brand-text">
+            <span class="brand-name">Jawahar Navodaya Vidyalaya</span>
+            <span class="brand-sub">Administration Portal</span>
+          </div>
+        </a>
+        <div class="nav-actions">
+          <a href="../index.html" class="btn nav-portal-btn">Back to Website</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-icon"><i class="fas fa-shield-halved"></i></div>
+        <h1>Admin Portal</h1>
+        <p>Manage notices, admissions, contact inquiries, and student academic records.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="panelAdminLogin">Admin Sign In</button>
+        <button type="button" class="auth-tab" data-tab="panelAdminSetup">First-Time Setup</button>
+      </div>
+
+      <div id="panelAdminLogin" class="auth-panel">
+        <div class="form-feedback" id="loginFeedback" role="alert"></div>
+        <form id="loginForm">
+          <div class="jnv-form-grid">
+            <div class="jnv-field full">
+              <label for="admLoginEmail">Admin Email</label>
+              <input id="admLoginEmail" name="email" type="email" required placeholder="admin@jnv.edu.in" autocomplete="email">
+            </div>
+            <div class="jnv-field full">
+              <label for="admLoginPass">Password</label>
+              <div class="password-wrap">
+                <input id="admLoginPass" name="password" type="password" required minlength="6" placeholder="Enter admin password" autocomplete="current-password">
+                <button type="button" class="password-toggle" data-target="admLoginPass" aria-label="Show password"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="jnv-field full">
+              <button type="submit" class="btn btn-primary btn-block">Sign In to Admin Dashboard <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="panelAdminSetup" class="auth-panel" style="display:none;">
+        <div class="form-feedback" id="adminSetupFeedback" role="alert"></div>
+        <form id="adminSetupForm">
+          <div class="jnv-form-grid">
+            <div class="jnv-field full">
+              <label for="setupName">Full Name *</label>
+              <input id="setupName" name="fullName" type="text" required placeholder="Principal / IT Admin">
+            </div>
+            <div class="jnv-field full">
+              <label for="setupEmail">Admin Email *</label>
+              <input id="setupEmail" name="email" type="email" required placeholder="admin@jnv.edu.in">
+            </div>
+            <div class="jnv-field full">
+              <label for="setupPhone">Phone (Optional)</label>
+              <input id="setupPhone" name="phone" type="tel" placeholder="+91 9876543210">
+            </div>
+            <div class="jnv-field full">
+              <label for="setupPass">Password (min 8 chars) *</label>
+              <div class="password-wrap">
+                <input id="setupPass" name="password" type="password" required minlength="8" placeholder="Create strong password">
+                <button type="button" class="password-toggle" data-target="setupPass" aria-label="Show password"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+            <div class="jnv-field full">
+              <label for="setupSecret">Server Setup Secret (ADMIN_SETUP_SECRET) *</label>
+              <input id="setupSecret" name="setupSecret" type="password" required placeholder="Matches .env ADMIN_SETUP_SECRET">
+            </div>
+            <div class="jnv-field full">
+              <button type="submit" class="btn btn-primary btn-block">Create Admin Account <i class="fas fa-user-shield"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-footer-links">
+        <a href="../index.html"><i class="fas fa-home"></i> Public Website</a>
+        <a href="staff-login.html"><i class="fas fa-chalkboard-user"></i> Staff Portal</a>
+        <a href="student-login.html"><i class="fas fa-user-graduate"></i> Student Portal</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-pages.js"></script>
+</body>
+</html>

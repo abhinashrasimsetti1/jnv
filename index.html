@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jawahar Navodaya Vidyalaya - JNV</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/portals.css">
+</head>
+<body>
+
+  <div class="scroll-indicator" id="scrollIndicator"></div>
+
+  <header class="header" id="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="nav-brand">
+          <img src="assets/images/hero/college-logo.svg" alt="JNV" class="logo">
+          <div class="brand-text">
+            <span class="brand-name" data-site-field="schoolName">Jawahar Navodaya Vidyalaya</span>
+            <span class="brand-sub" data-site-field="schoolSub">Ministry of Education · Govt. of India</span>
+          </div>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="pages/about.html" class="nav-link">About</a></li>
+          <li><a href="pages/academics.html" class="nav-link">Academics</a></li>
+          <li><a href="pages/results.html" class="nav-link">Results</a></li>
+          <li><a href="pages/admissions.html" class="nav-link">Admissions</a></li>
+          <li><a href="#notices" class="nav-link">Notices</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="pages/student-login.html" class="btn nav-portal-btn">Student Portal</a>
+          <a href="pages/admissions.html" class="btn btn-primary">Apply Now</a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="assets/images/hero/jnv-peddapuram-entrance.jpg?v=2" alt="" class="hero-photo" id="heroBgPhoto" aria-hidden="true">
+      <div class="hero-grid"></div>
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+      <div class="hero-circle hero-circle-3"></div>
+      <div class="hero-dots">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="hero-particles">
+        <span class="hero-particle"></span>
+        <span class="hero-particle"></span>
+        <span class="hero-particle"></span>
+        <span class="hero-particle"></span>
+        <span class="hero-particle"></span>
+        <span class="hero-particle"></span>
+        <span class="hero-particle"></span>
+        <span class="hero-particle"></span>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span id="heroBadgeText">Admissions Open for JNVST 2026</span>
+        </div>
+        <div class="hero-inner">
+          <div class="hero-text">
+            <h1><span data-site-field="heroTitle">Where Talent Meets</span> <span class="highlight" data-site-field="heroHighlight">Opportunity</span></h1>
+            <p data-site-field="heroSubtitle">Free, world-class residential education for gifted children — from Class VI to XII.</p>
+            <div class="hero-cta">
+              <a href="#admissions" class="btn btn-primary btn-lg">Apply Now <i class="fas fa-arrow-right"></i></a>
+              <a href="#about" class="btn btn-outline btn-lg">Explore More</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="hero-card-grid">
+                <div class="hc-item"><span class="num" id="statStudentsCard" data-count="650">0</span><span class="lbl">Students</span></div>
+                <div class="hc-item"><span class="num" id="statTeachersCard" data-count="40">0</span><span class="lbl">Teachers</span></div>
+                <div class="hc-item"><span class="num" id="statPassCard" data-count="100">0</span><span class="lbl">% Pass Rate</span></div>
+                <div class="hc-item"><span class="num" id="statAcresCard" data-count="30">0</span><span class="lbl">Acres Campus</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span class="num" id="statStudentsHero">650+</span><span class="lbl">Students Enrolled</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><span class="num" id="statTeachersHero">40+</span><span class="lbl">Qualified Teachers</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><span class="num" id="statPassHero">100%</span><span class="lbl">Board Pass Rate</span></div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat"><span class="num" id="statLegacyHero">30+</span><span class="lbl">Years of Legacy</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-shape">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,80 L0,40 C240,0 480,60 720,40 C960,20 1200,60 1440,20 L1440,80 L0,80 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== PILLARS ===== -->
+  <section class="pillars" id="pillars">
+    <div class="container">
+      <div class="pillars-grid">
+        <div class="pillar-card reveal r-1">
+          <div class="pillar-icon pi-1"><i class="fas fa-graduation-cap"></i></div>
+          <div class="pillar-text"><h4>100% Free Education</h4><p>Tuition + Boarding + Meals</p></div>
+        </div>
+        <div class="pillar-card reveal r-2">
+          <div class="pillar-icon pi-2"><i class="fas fa-award"></i></div>
+          <div class="pillar-text"><h4>CBSE Affiliated</h4><p>Nationally Recognized</p></div>
+        </div>
+        <div class="pillar-card reveal r-3">
+          <div class="pillar-icon pi-3"><i class="fas fa-home"></i></div>
+          <div class="pillar-text"><h4>Residential Campus</h4><p>Safe &amp; Nurturing</p></div>
+        </div>
+        <div class="pillar-card reveal r-4">
+          <div class="pillar-icon pi-4"><i class="fas fa-users"></i></div>
+          <div class="pillar-text"><h4>Under Ministry of Education</h4><p>Government of India</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE NEWS TICKER ===== -->
+  <div class="flash-ticker-bar" aria-label="Latest Updates">
+    <div class="container">
+      <div class="flash-ticker-inner">
+        <span class="flash-ticker-label"><i class="fas fa-bolt"></i> Latest Updates</span>
+        <div class="flash-ticker-viewport">
+          <div class="flash-ticker-track" id="flashTickerTrack">
+            <a class="flash-ticker-item" href="#notices">Loading latest circulars &amp; examination updates...</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section bg-cream" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal from-left r-1">
+          <div class="about-frame">
+            <div class="af-content"><i class="fas fa-building-columns"></i></div>
+          </div>
+          <div class="about-float">
+            <span class="num">38+</span>
+            <p>Years of Excellence</p>
+          </div>
+        </div>
+        <div class="about-text reveal from-right r-2">
+          <div class="label">About JNV</div>
+          <h2 data-site-field="aboutHeading">Shaping Bright Minds Since 1986</h2>
+          <p data-site-field="aboutLead1">Jawahar Navodaya Vidyalayas are a system of residential schools in India providing free education to gifted children from all backgrounds. Established under the National Policy on Education, JNVs represent one of the largest and most successful educational initiatives in the world.</p>
+          <p data-site-field="aboutLead2">With over 650 schools across the country, we identify talent through a fair entrance examination — giving every child, regardless of economic background, access to world-class education.</p>
+          <div class="about-stats">
+            <div class="as-item"><span class="as-num"><span data-count="650">0</span>+</span><span class="as-label">Schools</span></div>
+            <div class="as-item"><span class="as-num"><span data-count="3">0</span>L+</span><span class="as-label">Students</span></div>
+            <div class="as-item"><span class="as-num"><span data-count="38">0</span></span><span class="as-label">Years</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACADEMICS ===== -->
+  <section class="section bg-white" id="academics">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Academics</span>
+        <h2>Academic Excellence</h2>
+        <p>A CBSE curriculum designed to develop critical thinking, creativity, and a lifelong love for learning.</p>
+      </div>
+      <div class="acad-grid">
+        <div class="acad-card reveal r-1">
+          <div class="acad-icon"><i class="fas fa-leaf"></i></div>
+          <h3>Secondary (VI-X)</h3>
+          <p>Building a strong academic foundation across all disciplines.</p>
+          <ul class="acad-list">
+            <li>Science, Maths & Social Science</li>
+            <li>Hindi, English & Sanskrit</li>
+            <li>Computer Education</li>
+            <li>Art, Craft & Work Experience</li>
+          </ul>
+        </div>
+        <div class="acad-card reveal r-2">
+          <div class="acad-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Senior Secondary (XI-XII)</h3>
+          <p>Specialized streams for focused career preparation.</p>
+          <ul class="acad-list">
+            <li>Science (PCM / PCB)</li>
+            <li>Commerce with Economics</li>
+            <li>Humanities with Psychology</li>
+            <li>Competitive Exam Prep</li>
+          </ul>
+        </div>
+        <div class="acad-card reveal r-3">
+          <div class="acad-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Holistic Development</h3>
+          <p>Building character, leadership, and life skills beyond books.</p>
+          <ul class="acad-list">
+            <li>NCC, Scouts & Guides</li>
+            <li>Sports, Athletics & Yoga</li>
+            <li>Music, Dance & Drama</li>
+            <li>Debate, Quiz & Community Service</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-row">
+        <div class="s-item reveal r-1"><i class="s-icon fas fa-users"></i><span class="s-num"><span id="statStudentsBar" data-count="650">0</span>+</span><span class="s-lbl">Students Enrolled</span></div>
+        <div class="s-item reveal r-2"><i class="s-icon fas fa-chalkboard-user"></i><span class="s-num"><span id="statTeachersBar" data-count="40">0</span>+</span><span class="s-lbl">Qualified Teachers</span></div>
+        <div class="s-item reveal r-3"><i class="s-icon fas fa-school"></i><span class="s-num"><span id="statLegacyBar" data-count="30">0</span>+</span><span class="s-lbl">Years of Legacy</span></div>
+        <div class="s-item reveal r-4"><i class="s-icon fas fa-star"></i><span class="s-num"><span id="statPassBar" data-count="100">0</span>%</span><span class="s-lbl">Board Pass Rate</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ADMISSIONS ===== -->
+  <section class="section bg-white" id="admissions">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Admissions</span>
+        <h2>Your Journey Begins Here</h2>
+        <p>Admission through JNVST — a fair, transparent entrance examination conducted annually for Class VI entry.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-marker">01</div><div class="tl-content"><h3>Online Registration</h3><p>Register on the official NVS portal during November-December. The process is free and open to all eligible candidates.</p></div></div>
+        <div class="tl-item"><div class="tl-marker">02</div><div class="tl-content"><h3>JNVST Examination</h3><p>A two-hour test covering Mental Ability, Arithmetic, and Language. Conducted in February across thousands of exam centers.</p></div></div>
+        <div class="tl-item"><div class="tl-marker">03</div><div class="tl-content"><h3>Result & Counselling</h3><p>Merit-based selection with government reservation norms. Results published on nvs.edu.in with school allotment.</p></div></div>
+        <div class="tl-item"><div class="tl-marker">04</div><div class="tl-content"><h3>Document Verification</h3><p>Submit original documents at the allotted JNV for final confirmation of admission.</p></div></div>
+        <div class="tl-item"><div class="tl-marker">05</div><div class="tl-content"><h3>Welcome to JNV</h3><p>Join the residential program in April. All costs — tuition, boarding, lodging, books — are completely free.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAMPUS ===== -->
+  <section class="section bg-cream" id="campus">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Campus</span>
+        <h2>Life at JNV</h2>
+        <p>A vibrant residential campus spread across 30+ acres with world-class facilities for holistic growth.</p>
+      </div>
+      <div class="campus-showcase">
+        <div class="cs-featured reveal r-1">
+          <div class="csf-icon"><i class="fas fa-building-columns"></i></div>
+          <div class="csf-text">
+            <h3>30+ Acre Residential Campus</h3>
+            <p>A self-contained educational township with everything a student needs under one roof — from modern classrooms and science labs to sports fields and cultural spaces.</p>
+          </div>
+        </div>
+        <div class="cs-list">
+          <div class="cs-item reveal r-1"><div class="csi-icon" style="background:var(--primary-100);color:var(--primary);"><i class="fas fa-book-open"></i></div><div class="csi-text"><h4>Central Library</h4><p>10,000+ books, journals & digital resources</p></div></div>
+          <div class="cs-item reveal r-2"><div class="csi-icon" style="background:#EBF4FF;color:#2B6CB0;"><i class="fas fa-flask"></i></div><div class="csi-text"><h4>Science Labs</h4><p>Well-equipped Physics, Chemistry & Biology labs</p></div></div>
+          <div class="cs-item reveal r-1"><div class="csi-icon" style="background:var(--primary-100);color:var(--primary-600);"><i class="fas fa-laptop-code"></i></div><div class="csi-text"><h4>Computer Lab</h4><p>Modern systems with high-speed internet</p></div></div>
+          <div class="cs-item reveal r-2"><div class="csi-icon" style="background:#EBF4FF;color:var(--primary);"><i class="fas fa-futbol"></i></div><div class="csi-text"><h4>Sports Complex</h4><p>Football, cricket, basketball & athletics</p></div></div>
+          <div class="cs-item reveal r-1"><div class="csi-icon" style="background:var(--primary-100);color:#2B6CB0;"><i class="fas fa-drum"></i></div><div class="csi-text"><h4>Cultural Hall</h4><p>Auditorium for music, dance & assemblies</p></div></div>
+          <div class="cs-item reveal r-2"><div class="csi-icon" style="background:#EBF4FF;color:var(--primary-600);"><i class="fas fa-home"></i></div><div class="csi-text"><h4>Residential Houses</h4><p>Boys & girls hostels with dining facilities</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="section bg-white" id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Gallery</span>
+        <h2>Campus &amp; Event Moments</h2>
+        <p>Photos from campus life, science exhibitions, sports meets, and annual events.</p>
+      </div>
+      <div class="notice-filters" id="galleryFilters">
+        <button type="button" class="notice-filter-btn active" data-gallery-cat="">All</button>
+        <button type="button" class="notice-filter-btn" data-gallery-cat="Campus">Campus</button>
+        <button type="button" class="notice-filter-btn" data-gallery-cat="Events">Events</button>
+        <button type="button" class="notice-filter-btn" data-gallery-cat="Labs">Labs</button>
+        <button type="button" class="notice-filter-btn" data-gallery-cat="Sports">Sports</button>
+        <button type="button" class="notice-filter-btn" data-gallery-cat="Academics">Academics</button>
+      </div>
+      <div class="jnv-gallery-grid" id="galleryGrid">
+        <div class="notice-empty" style="grid-column:1/-1;">Campus &amp; event photos uploaded by Admin will appear here.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="jnv-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Photo Preview">
+    <div class="jnv-lightbox-dialog">
+      <button type="button" class="jnv-lightbox-close" id="lightboxClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      <img id="lightboxImg" src="" alt="">
+      <div class="jnv-lightbox-caption">
+        <span class="notice-cat-badge" id="lightboxCat"></span>
+        <h4 id="lightboxTitle" style="color:var(--primary);margin-top:8px;"></h4>
+        <p id="lightboxDesc" style="font-size:0.85rem;color:var(--text-light);margin-top:4px;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NOTICES ===== -->
+  <section class="section bg-cream" id="notices">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Updates</span>
+        <h2>Notices & Announcements</h2>
+        <p>Latest circulars, exam schedules, and official Vidyalaya announcements.</p>
+      </div>
+      <div class="notice-filters" id="noticeFilters">
+        <button type="button" class="notice-filter-btn active" data-category="">All</button>
+        <button type="button" class="notice-filter-btn" data-category="Admissions">Admissions</button>
+        <button type="button" class="notice-filter-btn" data-category="Academic">Academic</button>
+        <button type="button" class="notice-filter-btn" data-category="Exam">Exam</button>
+        <button type="button" class="notice-filter-btn" data-category="Events">Events</button>
+      </div>
+      <div class="notices-list" id="noticesList">
+        <div class="notice-empty">Loading latest notices...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section bg-white" id="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Testimonials</span>
+        <h2>What People Say</h2>
+      </div>
+    </div>
+    <div class="testi-float-wrap">
+      <div class="testi-float-track" id="testiTrack">
+        <div class="testi-float-card">
+          <div class="tfc-icon">R</div>
+          <div class="tfc-text">
+            <p>"JNV gave me the foundation to crack IIT-JEE. The free residential education, dedicated teachers, and excellent facilities transformed my life completely."</p>
+            <strong>Rahul Kumar</strong>
+            <span>Alumnus · IIT Bombay</span>
+          </div>
+        </div>
+        <div class="testi-float-card">
+          <div class="tfc-icon">S</div>
+          <div class="tfc-text">
+            <p>"The holistic environment at JNV helped my daughter excel in both academics and sports. The teachers genuinely care about each student's growth. Best decision we ever made."</p>
+            <strong>Mrs. Sunita Devi</strong>
+            <span>Parent</span>
+          </div>
+        </div>
+        <div class="testi-float-card">
+          <div class="tfc-icon">P</div>
+          <div class="tfc-text">
+            <p>"Studying at JNV was a privilege that shaped my entire career. The exposure, discipline, and quality of education are world-class. I'm proud to be a Navodayan."</p>
+            <strong>Priya Sharma</strong>
+            <span>Alumna · AIIMS Delhi</span>
+          </div>
+        </div>
+        <div class="testi-float-card">
+          <div class="tfc-icon">A</div>
+          <div class="tfc-text">
+            <p>"The teachers at JNV don't just teach — they mentor. The focus on holistic development alongside academics is what makes this institution truly special."</p>
+            <strong>Arun Verma</strong>
+            <span>Alumnus · IIT Delhi</span>
+          </div>
+        </div>
+        <div class="testi-float-card">
+          <div class="tfc-icon">N</div>
+          <div class="tfc-text">
+            <p>"JNV gave my son a disciplined yet nurturing environment. The residential program built his character and independence. Forever grateful to this institution."</p>
+            <strong>Mrs. Neha Gupta</strong>
+            <span>Parent</span>
+          </div>
+        </div>
+        <div class="testi-float-card">
+          <div class="tfc-icon">V</div>
+          <div class="tfc-text">
+            <p>"Being a Navodayan shaped who I am today. The exposure, the competitions, the sports — everything contributed to my growth. Proud to be part of this legacy."</p>
+            <strong>Vikram Singh</strong>
+            <span>Alumnus · NIT Trichy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GET IN TOUCH ===== -->
+  <section class="section git-section" id="contact">
+    <div class="git-bg">
+      <div class="git-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="section-head reveal" style="position:relative;z-index:1;">
+        <span class="section-tag" style="color:var(--primary-200)">Contact</span>
+        <h2 style="color:var(--white)">Get In Touch</h2>
+        <p style="color:rgba(255,255,255,0.5)">Have questions? We're here to help. Reach out anytime.</p>
+      </div>
+      <div class="git-grid">
+        <div class="git-card reveal from-left r-1">
+          <form id="contactForm">
+            <div class="form-feedback" id="contactFeedback" role="alert"></div>
+            <div class="git-input-group">
+              <input type="text" name="name" placeholder="Your Name" required>
+              <span class="git-input-icon"><i class="fas fa-user"></i></span>
+            </div>
+            <div class="git-input-group">
+              <input type="email" name="email" placeholder="Email Address" required>
+              <span class="git-input-icon"><i class="fas fa-envelope"></i></span>
+            </div>
+            <div class="git-input-group">
+              <input type="text" name="subject" placeholder="Subject">
+              <span class="git-input-icon"><i class="fas fa-tag"></i></span>
+            </div>
+            <div class="git-input-group">
+              <textarea name="message" placeholder="Your Message" rows="4" required minlength="10"></textarea>
+              <span class="git-input-icon git-textarea-icon"><i class="fas fa-comment"></i></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+        <div class="git-contact reveal from-right r-2">
+          <div class="git-contact-card">
+            <div class="git-c-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><h4>Address</h4><p data-contact-field="address">Jawahar Navodaya Vidyalaya, Peddapuram, East Godavari District, Andhra Pradesh</p></div>
+          </div>
+          <div class="git-contact-card">
+            <div class="git-c-icon"><i class="fas fa-phone-alt"></i></div>
+            <div><h4>Phone</h4><p data-contact-field="phone">+91-XXXX-XXXXXX</p></div>
+          </div>
+          <div class="git-contact-card">
+            <div class="git-c-icon"><i class="fas fa-envelope"></i></div>
+            <div><h4>Email</h4><p data-contact-field="email">contact@jnv.edu.in</p></div>
+          </div>
+          <div class="git-contact-card">
+            <div class="git-c-icon"><i class="fas fa-clock"></i></div>
+            <div><h4>Office Hours</h4><p data-contact-field="officeHours">Mon - Sat: 8:00 AM - 4:00 PM</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="assets/images/hero/college-logo.svg" alt="JNV" class="footer-logo">
+            <div><h4 data-site-field="schoolName">Jawahar Navodaya Vidyalaya</h4><p data-site-field="schoolSub">Navodaya Vidyalaya Samiti · Ministry of Education</p></div>
+          </div>
+          <p class="footer-desc" data-site-field="footerDesc">Providing quality residential education to gifted children from all sections of society since 1986.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="pages/about.html">About &amp; Faculty</a></li>
+            <li><a href="pages/academics.html">Academics &amp; Downloads</a></li>
+            <li><a href="pages/results.html">Exam Results</a></li>
+            <li><a href="pages/admissions.html">Admissions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portals &amp; Resources</h4>
+          <ul>
+            <li><a href="pages/student-login.html">Student Portal</a></li>
+            <li><a href="pages/staff-login.html">Staff Portal</a></li>
+            <li><a href="pages/admin-login.html">Admin Portal</a></li>
+            <li><a href="https://navodaya.gov.in" target="_blank" rel="noopener">NVS Official Website</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a href="#" data-social-field="facebookUrl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" data-social-field="twitterUrl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" data-social-field="instagramUrl" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" data-social-field="youtubeUrl" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span data-site-field="schoolName">Jawahar Navodaya Vidyalaya</span>. All Rights Reserved.</p>
+        <p data-site-field="footerCredit">Maintained by NVS IT Cell</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
